@@ -1,0 +1,810 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little World for Simran ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #100b20;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* PAGE DESIGN */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+    radial-gradient(circle at top, #59335e, #100b20 75%);
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content {
+    width: 100%;
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+/* HEADINGS */
+
+h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    color: #ffb8d2;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: clamp(28px, 6vw, 43px);
+    color: #ffc6df;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #ffb8d2;
+    margin-bottom: 10px;
+}
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #f5e5f0;
+    margin: 15px auto;
+    max-width: 650px;
+}
+
+/* CARDS */
+
+.card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 30px 22px;
+    margin: 20px auto;
+    box-shadow: 0 0 30px rgba(255,143,195,0.12);
+    backdrop-filter: blur(10px);
+}
+
+.memory {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,184,210,0.2);
+    padding: 17px;
+    border-radius: 15px;
+    margin: 13px auto;
+    max-width: 550px;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff77aa, #c58aff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,119,170,0.3);
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #ff77aa;
+}
+
+/* EMOJIS */
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: floating 3s infinite ease-in-out;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* GIFT */
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.4s;
+    margin: 20px;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+#surpriseMessage {
+    display: none;
+}
+
+/* FLOATING DECORATIONS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: rise linear forwards;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.1);
+    z-index: 10;
+}
+
+.progress {
+    width: 11.11%;
+    height: 100%;
+    background: #ff9ecb;
+    transition: width 0.4s;
+}
+
+.page-number {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    color: #e7b9d7;
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+    p {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 22px 16px;
+    }
+
+    .memory {
+        padding: 13px;
+    }
+
+    button {
+        padding: 12px 24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="progress-container">
+    <div class="progress" id="progress"></div>
+</div>
+
+<div class="page-number" id="pageNumber">
+    Page 1 / 9
+</div>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+
+<div class="content">
+
+<div class="emoji">🌷</div>
+
+<p>A little something made with lots of love and care...</p>
+
+<h1>Hey, Simran! ❤️</h1>
+
+<p>Today isn't just another ordinary day.</p>
+
+<p>Someone as wonderful as you deserves something extraordinary.</p>
+
+<button onclick="nextPage()">Open Your Surprise ✨</button>
+
+<p>A little world created just for you.</p>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🎂</div>
+
+<h1>Happy Birthday!</h1>
+
+<h2>Dear Simran 🌸</h2>
+
+<div class="card">
+
+<p>
+Today, the world celebrates the day someone incredibly
+special came into existence.
+</p>
+
+<p>
+I hope your birthday is filled with endless smiles,
+beautiful moments, unexpected surprises and everything
+your heart wishes for.
+</p>
+
+<p>
+May this new chapter of your life be your most beautiful one yet.
+</p>
+
+</div>
+
+<button onclick="nextPage()">Continue 💗</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🦋</div>
+
+<h2>A Little About You</h2>
+
+<div class="card">
+
+<p>
+Some people enter our lives and make ordinary moments
+feel extraordinary.
+</p>
+
+<p>
+You are one of those rare people.
+</p>
+
+<p>
+Your presence brings a different kind of happiness.
+Your conversations make days better, and your little
+gestures make memories worth keeping.
+</p>
+
+<p>
+Never underestimate how much positivity you bring
+into the lives of people around you.
+</p>
+
+</div>
+
+<button onclick="nextPage()">Next Page 🌷</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">✨</div>
+
+<h2>Why You're Special</h2>
+
+<div class="memory">
+
+<h3>👀 Your Eyes</h3>
+
+<p>
+Iam unable to make eye contact with you because your eyes are as deep as ocean itsellf.
+</p>
+
+</div>
+
+<div class="memory">
+
+<h3>🌸 Your Smile</h3>
+
+<p>
+It has a way of making even an ordinary day feel brighter and your dimples oh My God!
+</p>
+
+</div>
+
+<div class="memory">
+
+<h3>💫 Your Personality</h3>
+
+<p>
+There is something genuinely beautiful about the person you are.
+</p>
+
+</div>
+
+<div class="memory">
+
+<h3>🦋 Your Presence</h3>
+
+<p>
+Some people are simply unforgettable, and you are one of them.
+</p>
+
+</div>
+
+<div class="memory">
+
+<h3>❤️ Your Heart</h3>
+
+<p>
+Your kindness and little efforts mean more than words can explain.
+</p>
+
+</div>
+
+<button onclick="nextPage()">Keep Going 💕</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🌙</div>
+
+<h2>Some Beautiful Feelings</h2>
+
+<div class="card">
+
+<p>
+Life gives us many people, but only a few become genuinely important.
+</p>
+
+<p>
+I'm grateful for every conversation, every laugh,
+every silly moment and every little memory that has
+become part of our journey.
+</p>
+
+<p>
+I don't know what the future has planned, but I genuinely
+hope that life always gives you reasons to smile.
+</p>
+
+<p>
+Some connections don't need complicated explanations.
+They are simply special. ❤️
+</p>
+
+</div>
+
+<button onclick="nextPage()">One More Thing 💌</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🤝</div>
+
+<h2>A Few Little Promises</h2>
+
+<div class="memory">
+
+<p>🌷 I'll always appreciate the person you are.</p>
+
+</div>
+
+<div class="memory">
+
+<p>💗 I'll celebrate your happiness and achievements.</p>
+
+</div>
+
+<div class="memory">
+
+<p>🦋 I'll always wish for the best things in your life.</p>
+
+</div>
+
+<div class="memory">
+
+<p>✨ And I'll never let you forget how special you are.</p>
+
+</div>
+
+<button onclick="nextPage()">Your Surprise Awaits 🎁</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 7 -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🎁</div>
+
+<h2>A Little Surprise For You</h2>
+
+<p>There is something waiting inside this gift.</p>
+
+<div class="gift" id="gift" onclick="openGift()">
+🎁
+</div>
+
+<p>Tap the gift to open it!</p>
+
+<div id="surpriseMessage" class="card">
+
+<h2>One Wish ❤️</h2>
+
+<p>
+I wish you a life full of happiness, beautiful opportunities,
+genuine people and countless reasons to smile.
+</p>
+
+<p>
+May every dream you carry in your heart find its way
+towards reality.
+</p>
+
+<p>Keep shining, Simran! 🌟</p>
+
+</div>
+
+<button onclick="nextPage()">A Message From Me 💌</button>
+
+</div>
+
+</section>
+
+
+
+<!-- PAGE 8: A PERSONAL MESSAGE -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">💌</div>
+
+<h1>A Little Something From Me...</h1>
+
+<div class="card">
+
+<h2>Hi, it's me! ❤️</h2>
+
+<p>“Me” sounds dramatic, doesn't it? 😅</p>
+
+<p>
+Me, the person I never used to be before I met you,
+before I started talking to you.
+</p>
+
+<p>
+I was quite different in the past, with a little childish
+behaviour and a habit of seeking attention from different
+people, I guess. But these days, I feel like a different
+personality has developed within me. It's almost as if
+that little child has gone somewhere, and I don't know
+where! 🙃
+</p>
+
+<p>
+A quieter and more mature side of me has started to appear.
+Instead of reacting with anger, I try to remain calm.
+Although I still have different ways of thinking compared
+to others, a few new additions have entered my personality
+too: a super-duper overthinking mind and some extra
+caring features. 💐
+</p>
+
+<p>
+I know, I know... it might sound a little weird, but yes,
+this is actually happening to me. I've started respecting
+everyone's decisions, understanding what they think and
+valuing what they feel.
+</p>
+
+<p>
+Okay, let's keep everything else aside. It's your special
+day, and I've made these little efforts to make it a bit
+more special, precious and memorable for you.
+</p>
+
+<h2>Happy Birthday, dear Simmu! 🎂❤️</h2>
+
+<p>
+And to make you feel a little more special, here's a
+beautiful shayari dedicated to you...
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>अर्ज़ किया है... 🌹</h2>
+
+<p style="font-family: Georgia, serif; font-size: 19px; line-height: 2.1;">
+आज का दिन बड़ा ही ख़ास है,<br>
+आज खुशियों की हुई शुरुआत है,<br>
+जिस दिन आया एक सितारा दुनिया में,<br>
+आज उस सुबह का भी आगाज़ है।
+</p>
+
+<p style="font-family: Georgia, serif; font-size: 19px; line-height: 2.1;">
+तेरी सुबह में हो खुशी, तेरी शाम में हो खुशी,<br>
+तेरे हर एक लम्हे में हो बेशुमार खुशी। ❤️
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Once Again, Happy Birthday! 🎉</h2>
+
+<p>
+Once again, wishing you a very, very Happy Birthday!
+</p>
+
+<p>
+And yes, if you liked my little surprise, I'd genuinely
+love to hear your reaction face-to-face. I think I'd like
+that even more! 🥰
+</p>
+
+</div>
+
+<button onclick="nextPage()">One Last Birthday Wish 🎆</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 9: FINAL BIRTHDAY MESSAGE -->
+
+<section class="page">
+
+<div class="content">
+
+<div class="emoji">🎆</div>
+
+<h1>One Last Thing...</h1>
+
+<div class="card">
+
+<h2>Happy Birthday, Simran! ❤️</h2>
+
+<p>
+If I could give you one thing today, it would be the ability
+to see yourself through my eyes.
+</p>
+
+<p>
+You would realise just how wonderful, precious and
+irreplaceable you truly are.
+</p>
+
+<p>
+Keep smiling, keep growing, keep dreaming and never
+stop being the beautiful person you are.
+</p>
+
+<h2>Lots of Best Wishes! 🌹</h2>
+
+<p>With lots of affection and countless good wishes.</p>
+
+<p>— Someone who wishes to see you happy. ❤️</p>
+
+</div>
+
+<button onclick="restart()">Replay Your Surprise ↻</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+function updatePage() {
+
+    pages.forEach((page, index) => {
+
+        page.classList.toggle(
+            "active",
+            index === currentPage
+        );
+
+    });
+
+    document.getElementById("pageNumber").textContent =
+        "Page " + (currentPage + 1) + " / " + pages.length;
+
+    document.getElementById("progress").style.width =
+        ((currentPage + 1) / pages.length * 100) + "%";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function nextPage() {
+
+    if (currentPage < pages.length - 1) {
+
+        currentPage++;
+
+        updatePage();
+
+    }
+
+}
+
+
+/* RESTART WEBSITE */
+
+function restart() {
+
+    currentPage = 0;
+
+    document.getElementById("surpriseMessage").style.display = "none";
+
+    document.getElementById("gift").textContent = "🎁";
+
+    updatePage();
+
+}
+
+
+/* OPEN SURPRISE GIFT */
+
+function openGift() {
+
+    const message = document.getElementById("surpriseMessage");
+
+    message.style.display = "block";
+
+    document.getElementById("gift").textContent = "💝";
+
+}
+
+
+/* FLOATING HEARTS */
+
+const symbols = ["❤️", "💕", "✨", "🌸", "🦋"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+
+/* INITIALIZE */
+
+updatePage();
+
+</script>
+
+</body>
+</html>
+```
